@@ -40,6 +40,27 @@
           if (!entries.camera_filter_storage_bucket) {
             entries.camera_filter_storage_bucket = photobooth.camera_filter_storage_bucket;
           }
+          // Change only the labels shown in Locket's decorative caption picker.
+          try {
+            var overlayItems = JSON.parse(entries.overlay_items || '[]');
+            if (Array.isArray(overlayItems)) {
+              overlayItems.forEach(function (group) {
+                if (group.section === '🎨 Decorative by Duy Vinh') {
+                  group.section = '🎨 Decorative by Khắc Sơn';
+                }
+                if (Array.isArray(group.items)) {
+                  group.items.forEach(function (item) {
+                    if (item.overlay_id === 'caption:duyvinh09' && item.caption) {
+                      item.caption.text = 'khacson';
+                    }
+                  });
+                }
+              });
+              entries.overlay_items = JSON.stringify(overlayItems);
+            }
+          } catch (overlayError) {
+            // Leave captions as received if their data is unavailable.
+          }
           result.body = JSON.stringify(response);
         }
       }
@@ -59,9 +80,9 @@
         if (response.entries && typeof response.entries.feature_discovery_popup_config === "string") {
           var popup = JSON.parse(response.entries.feature_discovery_popup_config);
           popup.tag = "LOCKET GOLD";
-          popup.title = "Đừng đùa\nvới thằng này";
+          popup.title = "Đỗ Khắc Sơn";
           popup.feature_set = [{
-            title: "tiktok : @*dokhacson*",
+            title: "Sống ở đời phải dùng Locket Gold",
             body: "",
             imageURL: "https://raw.githubusercontent.com/Doson163/LocketGoldDks/main/assets/img/dokhacson-avatar.png"
           }];
