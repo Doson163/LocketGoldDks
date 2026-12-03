@@ -7,15 +7,37 @@
         if (response.entries && typeof response.entries.feature_discovery_popup_config === "string") {
           var popup = JSON.parse(response.entries.feature_discovery_popup_config);
           popup.tag = "LOCKET GOLD";
-          popup.title = "Đừng đùa\nvới thằng này";
+          popup.title = "Đỗ Khắc Sơn";
           popup.feature_set = [{
-            title: "tiktok : @*dokhacson*",
+            title: "Sống ở đời phải dùng Locket Gold",
             body: "",
             imageURL: "https://raw.githubusercontent.com/Doson163/LocketGoldDks/main/assets/img/dokhacson-avatar.png"
           }];
           response.entries.feature_discovery_popup_config = JSON.stringify(popup);
-          result.body = JSON.stringify(response);
         }
+        if (response.entries && typeof response.entries.overlay_items === "string") {
+          try {
+            var overlayItems = JSON.parse(response.entries.overlay_items);
+            if (Array.isArray(overlayItems)) {
+              overlayItems.forEach(function (group) {
+                if (group.section === "🎨 Decorative by Duy Vinh") {
+                  group.section = "🎨 Decorative by Khắc Sơn";
+                }
+                if (Array.isArray(group.items)) {
+                  group.items.forEach(function (item) {
+                    if (item.overlay_id === "caption:duyvinh09" && item.caption) {
+                      item.caption.text = "khacson";
+                    }
+                  });
+                }
+              });
+              response.entries.overlay_items = JSON.stringify(overlayItems);
+            }
+          } catch (overlayError) {
+            // Preserve captions if this entry cannot be parsed.
+          }
+        }
+        result.body = JSON.stringify(response);
       }
     } catch (error) {
       // Preserve the original result if customization cannot be applied.
